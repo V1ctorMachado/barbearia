@@ -46,7 +46,7 @@ const DIA_SEMANA = [
 
 export const FUNCIONAMENTO_SEMANA = {
   0: [],                                    // Domingo — fechado
-  1: [],                                    // Segunda — fechado
+  1: [{ abre: H(13, 30), fecha: H(19, 0) }], // Segunda — só à tardeSegunda — fechado
   2: DIA_SEMANA,                            // Terça
   3: DIA_SEMANA,                            // Quarta
   4: DIA_SEMANA,                            // Quinta
