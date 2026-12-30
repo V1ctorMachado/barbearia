@@ -20,7 +20,7 @@ service cloud.firestore {
       return {
         'corte':              { 'preco': 35,  'duracaoMin': 30 },
         'barba':              { 'preco': 30,  'duracaoMin': 30 },
-        'corte-barba':        { 'preco': 65,  'duracaoMin': 60 },
+        'corte-barba':        { 'preco': 65,  'duracaoMin': 40 },
         'corte-sobrancelha':  { 'preco': 40,  'duracaoMin': 30 },
         'pezinho':            { 'preco': 10,  'duracaoMin': 10 },
         'pigmentacao-avulsa': { 'preco': 25,  'duracaoMin': 30 },
