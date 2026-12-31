@@ -38,15 +38,20 @@ export const BARBEIROS = [
 // ─────────────────────────────────────────────────────────────
 const H = (hora, min = 0) => hora * 60 + min;
 
+// Períodos com "horarioFinal: true" sempre oferecem o último início (ex.:
+// 11:00), mesmo fora da grade. O atendimento anterior pode passar dele em
+// até FOLGA_HORARIO_FINAL minutos (ex.: corte de 40 min às 10:30 + 11:00).
+export const FOLGA_HORARIO_FINAL = 10;
+
 // Manhã e tarde dos dias de semana (terça a sexta), com intervalo de almoço.
 const DIA_SEMANA = [
-  { abre: H(8, 30), fecha: H(11, 0) },   // manhã: último início 11:00
+  { abre: H(8, 30), fecha: H(11, 0), horarioFinal: true }, // manhã: último início 11:00 (sempre oferecido)
   { abre: H(13, 30), fecha: H(19, 0) },  // tarde: último início 19:00
 ];
 
 export const FUNCIONAMENTO_SEMANA = {
   0: [],                                    // Domingo — fechado
-  1: [{ abre: H(13, 30), fecha: H(19, 0) }], // Segunda — só à tardeSegunda — fechado
+  1: [{ abre: H(13, 30), fecha: H(19, 0) }], // Segunda — só à tarde
   2: DIA_SEMANA,                            // Terça
   3: DIA_SEMANA,                            // Quarta
   4: DIA_SEMANA,                            // Quinta
