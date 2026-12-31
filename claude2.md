@@ -445,3 +445,10 @@ poucas horas de trabalho. Desvantagem: conferência manual.
   `dados.js` e **`firestore.rules` (REGRAS MUDARAM: publicar junto com o
   site)**, README e FIREBASE.md. Agendamentos já feitos continuam com 30 min.
   Testado no emulador (regras aceitam 40 e recusam 30).
+- **31/12/2026 — Horário final das 11:00 (terça a sexta).** A manhã passa a
+  oferecer sempre o 11:00, mesmo fora da grade (com o Corte de 40 min:
+  8:30, 9:10, 9:50, 10:30 e 11:00). O atendimento anterior pode passar do
+  11:00 em até 10 min (`FOLGA_HORARIO_FINAL`), então corte às 10:30 + corte às
+  11:00 cabem; Corte + Barba às 10:30 bloqueia o 11:00. Cálculo separado em
+  `calcularLivres` (testado à parte, 9 cenários). Tarde, segunda e sábado sem
+  mudança. Regras: sem mudança.

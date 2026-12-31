@@ -4,7 +4,7 @@ import {
 } from 'firebase/firestore';
 import { db } from './firebase';
 import { comTimeout, TEMPO_GRAVACAO } from './tempo';
-import { servicoPorId, periodosDoDia } from './dados';
+import { servicoPorId, periodosDoDia, FOLGA_HORARIO_FINAL } from './dados';
 import { dataLocalDeISO, ehDataPassada, hojeISO } from './datas';
 import { lerConfig, dataBloqueada } from './config';
 
@@ -325,32 +325,55 @@ export async function horariosLivres(barbeiroId, servicoId, data) {
     .filter((a) => a.status !== 'cancelado' && a.status !== 'recusado')
     .map((a) => ({ inicio: a.dataHora, fim: new Date(a.dataHora.getTime() + a.duracaoMin * 60000) }));
 
-  const agora = new Date();
+  return calcularLivres(periodos, diaBase, ocupados, duracao, new Date());
+}
+
+// Cálculo dos horários livres (sem banco, para poder ser testado à parte).
+//  periodos: [{ abre, fecha, horarioFinal? }] em minutos desde a meia-noite
+//  ocupados: [{ inicio: Date, fim: Date }] já sem cancelados/recusados
+export function calcularLivres(periodos, diaBase, ocupados, duracao, agora) {
   const livres = [];
 
   // Percorre cada período (manhã, tarde) gerando os horários possíveis.
   for (const p of periodos) {
     const abertura = new Date(diaBase.getTime() + p.abre * 60000);
     const ultimoInicio = new Date(diaBase.getTime() + p.fecha * 60000); // último início permitido
+    const tUlt = ultimoInicio.getTime();
 
     // Candidatos: a grade normal (de "duração em duração" desde a abertura)…
     const candidatos = new Set();
-    for (let t = abertura.getTime(); t <= ultimoInicio.getTime(); t += duracao * 60000) candidatos.add(t);
+    for (let t = abertura.getTime(); t <= tUlt; t += duracao * 60000) candidatos.add(t);
     // …mais o ENCAIXE: o minuto em que cada atendimento termina, para não
     // deixar o barbeiro parado (ex.: corte 8:30-9:00 libera 9:00 para um
     // Corte + Barba, que na grade só teria 9:20).
     for (const o of ocupados) {
       const t = o.fim.getTime();
-      if (t >= abertura.getTime() && t <= ultimoInicio.getTime()) candidatos.add(t);
+      if (t >= abertura.getTime() && t <= tUlt) candidatos.add(t);
     }
+    // …mais o HORÁRIO FINAL fixo do período (ex.: 11:00 de terça a sexta),
+    // mesmo que a grade não caia nele.
+    if (p.horarioFinal) candidatos.add(tUlt);
+
+    // Folga no horário final: um atendimento que começou antes e passa do
+    // horário final em até FOLGA_HORARIO_FINAL minutos não o bloqueia
+    // (ex.: corte de 40 min às 10:30 + corte às 11:00).
+    const folga = p.horarioFinal ? FOLGA_HORARIO_FINAL * 60000 : 0;
+    const colide = (aIni, aFim, bIni, bFim) => {
+      if (!(aIni < bFim && bIni < aFim)) return false;
+      if (folga) {
+        const a = aIni.getTime(), b = bIni.getTime();
+        if (b === tUlt && a < tUlt && aFim.getTime() <= tUlt + folga) return false;
+        if (a === tUlt && b < tUlt && bFim.getTime() <= tUlt + folga) return false;
+      }
+      return true;
+    };
 
     for (const t of [...candidatos].sort((x, y) => x - y)) {
       const ini = new Date(t);
       const fim = new Date(t + duracao * 60000);
       if (ini < agora) continue; // não oferece horário no passado
 
-      const colide = ocupados.some((o) => ini < o.fim && o.inicio < fim);
-      if (!colide) livres.push(ini);
+      if (!ocupados.some((o) => colide(ini, fim, o.inicio, o.fim))) livres.push(ini);
     }
   }
   return livres;
