@@ -441,3 +441,7 @@ poucas horas de trabalho. Desvantagem: conferência manual.
     assumido). `dados.js` e **`firestore.rules` (REGRAS MUDARAM)**, README e
     FIREBASE.md. Testado no emulador (aceita 30, recusa 40).
 
+- **31/12/2026 — Corte: 40 min** (antes 30). Corte + Barba continua 60 min.
+  `dados.js` e **`firestore.rules` (REGRAS MUDARAM: publicar junto com o
+  site)**, README e FIREBASE.md. Agendamentos já feitos continuam com 30 min.
+  Testado no emulador (regras aceitam 40 e recusam 30).

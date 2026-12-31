@@ -138,7 +138,7 @@ Tela **📊 Faturamento**, aberta pelo botão no topo do painel, com visão por
 
 | Serviço | Preço | Duração |
 |---|---|---|
-| Corte | R$ 35 | 30 min |
+| Corte | R$ 35 | 40 min |
 | Barba | R$ 30 | 30 min |
 | Corte + Barba | R$ 65 | 60 min |
 | Corte + Sobrancelha | R$ 40 | 30 min |
