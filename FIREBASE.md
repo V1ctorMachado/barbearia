@@ -24,9 +24,9 @@ Arquivos relacionados:
 
 | ID | Nome | Preço | Duração |
 |---|---|---|---|
-| `corte` | Corte | R$ 35 | 30 min |
+| `corte` | Corte | R$ 35 | 40 min |
 | `barba` | Barba | R$ 30 | 30 min |
-| `corte-barba` | Corte + Barba | R$ 65 | 40 min |
+| `corte-barba` | Corte + Barba | R$ 65 | 60 min |
 | `corte-sobrancelha` | Corte + Sobrancelha | R$ 40 | 30 min |
 | `pezinho` | Pezinho | R$ 10 | 10 min |
 | `pigmentacao-avulsa` | Pigmentação | R$ 25 | 30 min |

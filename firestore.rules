@@ -18,9 +18,9 @@ service cloud.firestore {
     // Impede o cliente de gravar preço ou duração falsos.
     function servicos() {
       return {
-        'corte':              { 'preco': 35,  'duracaoMin': 30 },
+        'corte':              { 'preco': 35,  'duracaoMin': 40 },
         'barba':              { 'preco': 30,  'duracaoMin': 30 },
-        'corte-barba':        { 'preco': 65,  'duracaoMin': 40 },
+        'corte-barba':        { 'preco': 65,  'duracaoMin': 60 },
         'corte-sobrancelha':  { 'preco': 40,  'duracaoMin': 30 },
         'pezinho':            { 'preco': 10,  'duracaoMin': 10 },
         'pigmentacao-avulsa': { 'preco': 25,  'duracaoMin': 30 },
